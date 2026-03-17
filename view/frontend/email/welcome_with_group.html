@@ -1,0 +1,149 @@
+<!--
+/**
+ * VendorName_CustomerGroupWelcome  v1.0.2
+ * Custom Welcome Email Template
+ *
+ * Available vars:
+ *   {{var customer.firstname}}      - First name
+ *   {{var customer.lastname}}       - Last name
+ *   {{var customer.email}}          - Email
+ *   {{var customer_group_name}}     - Customer Group Name  ← injected by module
+ *   {{var customer_group_id}}       - Customer Group ID
+ *   {{var store.frontend_name}}     - Store name
+ *   {{store url=""}}                - Store URL (Magento directive)
+ */
+-->
+<!--@subject {{trans "Welcome to %store_name!" store_name=$store.frontend_name}} @-->
+<!--@vars {
+"var store.frontend_name":"Store Name",
+"var customer.firstname":"Customer First Name",
+"var customer.lastname":"Customer Last Name",
+"var customer.email":"Customer Email",
+"var customer_group_name":"Customer Group Name",
+"var customer_group_id":"Customer Group ID"
+}@-->
+
+<table cellpadding="0" cellspacing="0" border="0"
+       style="font-family:Arial,Helvetica,sans-serif; width:100%; max-width:620px;
+              margin:0 auto; background:#ffffff; border:1px solid #e0e0e0; border-radius:8px;
+              overflow:hidden;">
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <tr>
+        <td style="background:#1a237e; padding:32px 40px; text-align:center;">
+            <h1 style="color:#ffffff; margin:0; font-size:24px; font-weight:700; letter-spacing:0.5px;">
+                {{trans "Welcome to %store_name!" store_name=$store.frontend_name}}
+            </h1>
+        </td>
+    </tr>
+
+    <!-- ── Greeting ───────────────────────────────────────── -->
+    <tr>
+        <td style="padding:36px 40px 16px;">
+            <p style="font-size:16px; color:#222; margin:0 0 10px 0;">
+                {{trans "Dear %name," name=$customer.firstname}}
+            </p>
+            <p style="font-size:14px; color:#555; line-height:1.7; margin:0;">
+                {{trans "Thank you for registering with %store_name. Your account has been created successfully." store_name=$store.frontend_name}}
+            </p>
+        </td>
+    </tr>
+
+    <!-- ── Customer Group Highlight Box ──────────────────── -->
+    <tr>
+        <td style="padding:8px 40px 24px;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%"
+                   style="background:#eef2ff; border-left:5px solid #3f51b5;
+                          border-radius:6px;">
+                <tr>
+                    <td style="padding:18px 22px;">
+                        <p style="margin:0 0 4px 0; font-size:11px; color:#7986cb;
+                                  text-transform:uppercase; letter-spacing:1.2px; font-weight:700;">
+                            {{trans "Your Account Type / Customer Group"}}
+                        </p>
+                        <p style="margin:0; font-size:22px; font-weight:800; color:#1a237e;">
+                            {{var customer_group_name}}
+                        </p>
+                        <p style="margin:6px 0 0; font-size:13px; color:#5c6bc0; line-height:1.5;">
+                            {{trans "This group determines your pricing, discounts and offers."}}
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- ── Account Details Table ─────────────────────────── -->
+    <tr>
+        <td style="padding:0 40px 32px;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%"
+                   style="border:1px solid #e0e0e0; border-radius:6px; overflow:hidden;">
+                <tr>
+                    <td colspan="2"
+                        style="background:#f5f5f5; padding:11px 18px;
+                               border-bottom:1px solid #e0e0e0;">
+                        <strong style="font-size:13px; color:#333;">
+                            {{trans "Account Details"}}
+                        </strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:10px 18px; font-size:13px; color:#888; width:38%;
+                               border-bottom:1px solid #f0f0f0;">
+                        {{trans "Full Name"}}
+                    </td>
+                    <td style="padding:10px 18px; font-size:13px; color:#222; font-weight:600;
+                               border-bottom:1px solid #f0f0f0;">
+                        {{var customer.firstname}} {{var customer.lastname}}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:10px 18px; font-size:13px; color:#888;
+                               border-bottom:1px solid #f0f0f0;">
+                        {{trans "Email"}}
+                    </td>
+                    <td style="padding:10px 18px; font-size:13px; color:#222; font-weight:600;
+                               border-bottom:1px solid #f0f0f0;">
+                        {{var customer.email}}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:10px 18px; font-size:13px; color:#888;">
+                        {{trans "Customer Group"}}
+                    </td>
+                    <td style="padding:10px 18px; font-size:13px; font-weight:700; color:#3f51b5;">
+                        {{var customer_group_name}}
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- ── CTA Button ────────────────────────────────────── -->
+    <tr>
+        <td style="padding:0 40px 40px; text-align:center;">
+            <a href="{{store url="customer/account/"}}"
+               style="display:inline-block; background:#3f51b5; color:#ffffff;
+                      text-decoration:none; font-size:14px; font-weight:700;
+                      padding:14px 38px; border-radius:6px; letter-spacing:0.5px;">
+                {{trans "Go to My Account"}}
+            </a>
+        </td>
+    </tr>
+
+    <!-- ── Footer ────────────────────────────────────────── -->
+    <tr>
+        <td style="background:#fafafa; padding:18px 40px; text-align:center;
+                   border-top:1px solid #e8e8e8;">
+            <p style="margin:0; font-size:12px; color:#aaa; line-height:1.6;">
+                {{trans "This email was sent from"}}
+                <a href="{{store url=""}}"
+                   style="color:#3f51b5; text-decoration:none;">
+                    {{var store.frontend_name}}
+                </a>.<br>
+                {{trans "If you did not create this account, please contact us immediately."}}
+            </p>
+        </td>
+    </tr>
+
+</table>

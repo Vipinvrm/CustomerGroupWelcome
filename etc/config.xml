@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * VendorName_CustomerGroupWelcome
+ * Default System Configuration
+ * Sets custom welcome template as default for new accounts
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <customer>
+            <create_account>
+                <!-- Override default welcome email with our custom template -->
+                <email_template>vendorname_customer_group_welcome</email_template>
+            </create_account>
+        </customer>
+    </default>
+</config>

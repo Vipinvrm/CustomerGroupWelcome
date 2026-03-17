@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * VendorName_CustomerGroupWelcome
+ * Email Template Registration
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+
+    <template id="vendorname_customer_group_welcome"
+              label="Customer Welcome (with Group Name)"
+              file="welcome_with_group.html"
+              type="html"
+              module="VendorName_CustomerGroupWelcome"
+              area="frontend"/>
+
+</config>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * VendorName_CustomerGroupWelcome
+ * Event Observer Configuration
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+
+    <!-- Observer fires after customer account is created -->
+    <event name="customer_register_success">
+        <observer name="vendorname_add_group_to_welcome_email"
+                  instance="VendorName\CustomerGroupWelcome\Observer\CustomerRegisterSuccess"/>
+    </event>
+
+    <!-- Also handle when admin creates a customer -->
+    <event name="customer_save_after_data_object">
+        <observer name="vendorname_add_group_to_welcome_email_admin"
+                  instance="VendorName\CustomerGroupWelcome\Observer\CustomerRegisterSuccess"/>
+    </event>
+
+</config>

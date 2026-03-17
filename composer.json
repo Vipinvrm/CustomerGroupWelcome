@@ -1,0 +1,22 @@
+{
+    "name": "vendorname/module-customer-group-welcome",
+    "description": "Adds Customer Group Name to the Registration Welcome Email in Magento 2",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "require": {
+        "php": ">=7.4",
+        "magento/framework": "*",
+        "magento/module-customer": "*",
+        "magento/module-email": "*",
+        "magento/module-store": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "VendorName\\CustomerGroupWelcome\\": ""
+        }
+    }
+}
